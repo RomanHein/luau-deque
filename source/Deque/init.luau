@@ -45,7 +45,7 @@ end
 -- INSTANCE METHODS
 --------------------------------------------------------------------------------
 
-function Deque:PushFront(value)
+function Deque:AddFront(value)
     local directory = self._directory
     local front_cursor = self._front_cursor
     local front_chunk_index = front_cursor // CHUNK_SIZE
@@ -97,7 +97,7 @@ function Deque:PushFront(value)
     self._front_cursor = front_cursor - 1
 end
 
-function Deque:PushBack(value)
+function Deque:AddBack(value)
     local directory = self._directory
     local back_cursor = self._back_cursor
     local back_chunk_index = back_cursor // CHUNK_SIZE
@@ -150,7 +150,7 @@ function Deque:PushBack(value)
     self._back_cursor = back_cursor + 1
 end
 
-function Deque:PopFront()
+function Deque:RemoveFront()
     local front_cursor = self._front_cursor + 1
     local back_cursor = self._back_cursor - 1
 
@@ -177,7 +177,7 @@ function Deque:PopFront()
     return item
 end
 
-function Deque:PopBack()
+function Deque:RemoveBack()
     local front_cursor = self._front_cursor + 1
     local back_cursor = self._back_cursor - 1
 
